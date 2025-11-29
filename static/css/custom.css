@@ -1,0 +1,83 @@
+/* Fondo general */
+body {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  font-family: 'Segoe UI', sans-serif;
+  color: #e0e0e0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo para tablas oscuras */
+.table-dark {
+  background-color: #1a1a2e;
+  color: #f8f8f8;
+  border: 1px solid #00ffff;
+}
+
+.table-dark th {
+  background-color: #0d0d0d;
+  color: #00ffff;
+  font-weight: bold;
+  border-bottom: 2px solid #00bfff;
+  text-align: center;
+  padding: 12px;
+}
+
+.table-dark td {
+  background-color: #1a1a2e;
+  color: #ffffff;
+  border-top: 1px solid #00bfff;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+/* Botones dentro de tablas */
+.table-dark .btn-warning {
+  background-color: #ffcc00;
+  color: #000;
+  border: none;
+  font-weight: bold;
+}
+
+.table-dark .btn-danger {
+  background-color: #ff3333;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+}
+
+.table-dark .btn-primary {
+  background-color: #0066ff;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+}
+
+/* Inputs y formularios */
+.form-control {
+  background-color: #121212;
+  color: #ffffff;
+  border: 1px solid #00bfff;
+}
+
+.form-control:focus {
+  background-color: #1a1a2e;
+  color: #ffffff;
+  border-color: #00ffff;
+  box-shadow: 0 0 5px #00ffff;
+}
+
+/* Cards del panel administrativo */
+.admin-card {
+  background-color: #1a1a2e;
+  color: #ffffff;
+  border: 1px solid #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.admin-card strong {
+  color: #00ffff;
+  font-weight: bold;
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Nueva reserva</h4>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.laboratorio_id.label }} {{ form.laboratorio_id(class="form-control") }}</div>
+  <div class="mb-3">{{ form.fecha_inicio.label }} {{ form.fecha_inicio(class="form-control") }}</div>
+  <div class="mb-3">{{ form.fecha_fin.label }} {{ form.fecha_fin(class="form-control") }}</div>
+  <div class="mb-3">{{ form.motivo.label }} {{ form.motivo(class="form-control") }}</div>
+  <button class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}

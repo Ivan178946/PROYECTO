@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .detalle-equipo h4 {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    font-weight: bold;
+  }
+  .detalle-equipo img {
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+    border-radius: 10px;
+  }
+  .list-group-item {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    border: 1px solid #00bfff;
+  }
+  .list-group-item ul {
+    margin-top: 8px;
+    padding-left: 20px;
+  }
+</style>
+
+<div class="detalle-equipo">
+  <h4 class="mb-4">Detalles del Equipo <span class="text-info">{{ eq.codigo }}</span></h4>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <img src="{{ url_for('static', filename='img/monitor.png') }}" class="img-fluid">
+    </div>
+    <div class="col-md-8">
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Estado:</strong> {{ eq.estado }}</li>
+        <li class="list-group-item"><strong>Laboratorio:</strong> {{ eq.laboratorio.nombre }}</li>
+
+        <li class="list-group-item"><strong>Inventario:</strong>
+          {% if current_user.rol == 'admin' %}
+            <form method="POST" action="{{ url_for('equipos.actualizar_inventario', id=eq.id) }}">
+              <textarea name="inventario" class="form-control mb-2" rows="3">{% for inv in eq.inventarios %}{{ inv.tipo }} - {{ inv.descripcion }} ({{ inv.cantidad }})\n{% endfor %}</textarea>
+              <button type="submit" class="btn btn-sm btn-primary">Guardar inventario</button>
+            </form>
+          {% else %}
+            <ul>
+              {% for inv in eq.inventarios %}
+                <li>{{ inv.tipo }} - {{ inv.descripcion }} ({{ inv.cantidad }})</li>
+              {% else %}
+                <li>Monitor LED 24" – 1 unidad</li>
+                <li>Teclado mecánico – 1 unidad</li>
+                <li>Mouse óptico – 1 unidad</li>
+                <li>CPU Intel Core i5 – 1 unidad</li>
+               <li>Memoria RAM 16 GB – 2 módulos</li>
+                <li>Disco SSD 512 GB – 1 unidad</li>
+
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+
+        <li class="list-group-item"><strong>Software Instalado:</strong>
+          {% if current_user.rol == 'admin' %}
+            <form method="POST" action="{{ url_for('equipos.actualizar_software', id=eq.id) }}">
+              <textarea name="software" class="form-control mb-2" rows="3">{% for sw in eq.softwares %}{{ sw.nombre }} {{ sw.version }}\n{% endfor %}</textarea>
+              <button type="submit" class="btn btn-sm btn-primary">Guardar software</button>
+            </form>
+          {% else %}
+            <ul>
+              {% for sw in eq.softwares %}
+                <li>{{ sw.nombre }} {{ sw.version }}</li>
+              {% else %}
+                <li>Windows 11</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      </ul>
+      <a href="{{ url_for('equipos.visual') }}" class="btn btn-acceso mt-4">← Volver a la galería</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

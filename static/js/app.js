@@ -1,0 +1,1 @@
+// JS mínimo; reservado para futuras validaciones y UX

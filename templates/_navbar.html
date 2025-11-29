@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('index') }}">Labs UPEA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navBar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('labs.list') }}">Laboratorios</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('equipos.list') }}">Equipos</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('reservas.list') }}">Reservas</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('soporte.list') }}">Soporte</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.stats') }}">Admin</a></li>
+      </ul>
+      <ul class="navbar-nav">
+        {% if current_user.is_authenticated %}
+          <li class="nav-item"><span class="navbar-text me-2">Hola, {{ current_user.nombre }}</span></li>
+          <li class="nav-item"><a class="btn btn-outline-light" href="{{ url_for('auth.logout') }}">Salir</a></li>
+        {% else %}
+          <li class="nav-item"><a class="btn btn-outline-light me-2" href="{{ url_for('auth.login') }}">Ingresar</a></li>
+          <li class="nav-item"><a class="btn btn-success" href="{{ url_for('auth.register') }}">Registro</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Reservas</h4>
+  <a href="{{ url_for('reservas.crear') }}" class="btn btn-primary">Nueva reserva</a>
+</div>
+
+<!-- Aplicamos table-dark y table-bordered -->
+<table class="table table-dark table-bordered table-hover mt-3">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Laboratorio</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Usuario</th>
+      <th>Motivo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in reservas %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.laboratorio.nombre }}</td>
+      <td>{{ r.fecha_inicio }}</td>
+      <td>{{ r.fecha_fin }}</td>
+      <td>{{ r.usuario_id }}</td>
+      <td>{{ r.motivo }}</td>
+      <td>
+        {% if current_user.rol == 'admin' %}
+          <a href="{{ url_for('reservas.editar', id=r.id) }}" class="btn btn-sm btn-warning">Editar</a>
+          <form method="POST" action="{{ url_for('reservas.eliminar', id=r.id) }}" class="d-inline">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

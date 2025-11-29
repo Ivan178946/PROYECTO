@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">Visualización de Equipos</h2>
+<div class="row">
+  {% for eq in equipos %}
+  <div class="col-md-4 mb-4">
+    <div class="card bg-dark text-light shadow border border-info">
+      <div class="card-body text-center">
+        <h5 class="card-title">{{ eq.codigo }}</h5>
+        <p class="card-text">Estado: {{ eq.estado }}</p>
+        <a href="{{ url_for('equipos.detalle', id=eq.id) }}" class="btn btn-acceso">Ver detalles</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<a href="{{ url_for('equipos.crear') }}" class="btn btn-outline-info mt-4">Añadir nuevo equipo</a>
+{% endblock %}

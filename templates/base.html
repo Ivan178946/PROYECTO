@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Labs UPEA - Sistema de Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap y estilos personalizados -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/templatemo.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .navbar {
+      background-color: #121212;
+      border-bottom: 1px solid #00ffff;
+    }
+    .nav-link {
+      color: #00ffff !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #00bfff !important;
+    }
+    .btn-acceso {
+      background-color: #00bfff;
+      color: white;
+      border-radius: 30px;
+      padding: 8px 20px;
+      box-shadow: 0 0 10px #00bfff;
+      transition: 0.3s ease;
+    }
+    .btn-acceso:hover {
+      background-color: #0099cc;
+      box-shadow: 0 0 20px #00bfff;
+    }
+    footer {
+      background-color: #0f0f0f;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg shadow">
+    <div class="container d-flex justify-content-between align-items-center">
+
+      <!-- Marca oculta en inicio -->
+      {% if request.endpoint != 'index' %}
+        <a class="navbar-brand text-light h1" href="{{ url_for('index') }}">Labs UPEA</a>
+      {% endif %}
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navbar" class="collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between">
+
+        <!-- Menú principal: siempre visible (dentro o fuera de inicio) -->
+        <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('labs.list') }}">Laboratorios</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('equipos.visual') }}">Equipos</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('reservas.list') }}">Reservas</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('soporte.list') }}">Soporte</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.stats') }}">Admin</a></li>
+        </ul>
+
+        <!-- Botones de autenticación -->
+        <div class="navbar align-self-center d-flex">
+          {% if current_user.is_authenticated %}
+            <span class="me-2 text-light">Hola, {{ current_user.nombre }}</span>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger">Salir</a>
+          {% else %}
+            {% if request.endpoint != 'index' %}
+              <a href="{{ url_for('auth.login') }}" class="btn btn-outline-info me-2">Ingresar</a>
+              <a href="{{ url_for('auth.register') }}" class="btn btn-acceso">Registro</a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido dinámico -->
+  <main class="container py-4">
+    {% include "_flash.html" %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center p-3 mt-5">
+    <p>© 2025 Labs UPEA - Sistema de Control de Laboratorios</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+</body>
+</html>

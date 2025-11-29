@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Panel administrativo</h4>
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% else %}
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>Labs:</strong> {{ data.total_labs }}
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>Equipos:</strong> {{ data.total_equipos }}
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>OK:</strong> {{ data.equipos_ok }}
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>Falla:</strong> {{ data.equipos_falla }}
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>Mantenimiento:</strong> {{ data.equipos_mant }}
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>Solicitudes pendientes:</strong> {{ data.solicitudes_pend }}
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 admin-card">
+        <strong>Reservas:</strong> {{ data.reservas_activas }}
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row text-center">
+  <div class="col-lg-12">
+    <h2 class="text-success">Sistema de Control de Laboratorios Informáticos</h2>
+    <p class="lead">Infraestructura, redes y hardware</p>
+    <hr>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-3">
+    <a class="btn btn-outline-success w-100" href="{{ url_for('labs.list') }}">Gestionar Laboratorios</a>
+  </div>
+  <div class="col-md-3">
+    <a class="btn btn-outline-success w-100" href="{{ url_for('equipos.list') }}">Gestionar Equipos</a>
+  </div>
+  <div class="col-md-3">
+    <a class="btn btn-outline-success w-100" href="{{ url_for('reservas.list') }}">Reservas</a>
+  </div>
+  <div class="col-md-3">
+    <a class="btn btn-outline-success w-100" href="{{ url_for('soporte.list') }}">Solicitudes de Soporte</a>
+  </div>
+</div>
+{% endblock %}

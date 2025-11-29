@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Solicitudes de soporte</h4>
+  <a href="{{ url_for('soporte.crear') }}" class="btn btn-primary">Nueva solicitud</a>
+</div>
+
+<!-- Aplicamos table-dark y table-bordered -->
+<table class="table table-dark table-bordered table-hover mt-3">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Equipo</th>
+      <th>Tipo error</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in solicitudes %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.equipo_id or '-' }}</td>
+      <td>{{ s.tipo_error_id or '-' }}</td>
+      <td>{{ s.estado }}</td>
+      <td>{{ s.fecha }}</td>
+      <td>{{ s.descripcion }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

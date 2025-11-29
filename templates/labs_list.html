@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="text-success">Laboratorios</h4>
+  <a href="{{ url_for('labs.crear') }}" class="btn btn-success">Nuevo laboratorio</a>
+</div>
+
+<!-- Aplicamos table-dark directamente a la tabla -->
+<table class="table table-dark table-bordered table-hover mt-3">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Ubicación</th>
+      <th>Capacidad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in labs %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.nombre }}</td>
+      <td>{{ l.ubicacion }}</td>
+      <td>{{ l.capacidad }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('labs.editar', id=l.id) }}">Editar</a>
+        <form method="POST" action="{{ url_for('labs.eliminar', id=l.id) }}" class="d-inline">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
